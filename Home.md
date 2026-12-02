@@ -98,7 +98,7 @@ python scripts/score.py --config runs/<run_name>/eval/ntrex_dev/score.yaml
 
 | Page | Focus |
 |---|---|
-| [Runtime & Environments](Runtime-and-Environments) | Three-env isolation (`mtdata` / `mtrl` / `mtrl-score`), HTTP MetricX bridge, $B_{\text{test}}$ / $B_{\text{back}}$ FLOPs accounting |
+| [Runtime & Environments](Runtime-and-Environments) | Three-env isolation (`mtdata` / `mtrl` / `mtrl-score`), HTTP MetricX bridge, $`B_{\text{test}}`$ / $`B_{\text{back}}`$ FLOPs accounting |
 | [Training Framework](Training-Framework) | `src/mtrl/train/` flow, SFT vs GRPO vs DAPO, 10 masks, fp16 `GradScaler`, checkpoints |
 | [Data & Evaluation](Data-and-Evaluation) | Language selection, 8-gram decontamination, `eval_adapter.py → score.py` COMET bridge |
 | [Platforms & Roadmap](Platforms-and-Roadmap) | 4070S / D-INFK 1080 Ti / Colab matrix and Proposal Experiment I–IV coverage |

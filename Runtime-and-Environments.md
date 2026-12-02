@@ -37,7 +37,7 @@ flowchart LR
 | Shared GPU memory | [`common/env_setup.py`](https://github.com/ETHz-DL-team29/mtrl/blob/main/src/mtrl/common/env_setup.py), [`scoring/server.py`](https://github.com/ETHz-DL-team29/mtrl/blob/main/src/mtrl/scoring/server.py) | `expandable_segments:True`, `release_cuda_cache()` per step, batch halving on OOM |
 | Multi-GPU NVML | [`common/env_setup.py`](https://github.com/ETHz-DL-team29/mtrl/blob/main/src/mtrl/common/env_setup.py) | `_visible_handle()` respects `CUDA_VISIBLE_DEVICES` (index or UUID) |
 
-## Compute Budget Accounting ($B_{\text{test}}$ & $B_{\text{back}}$)
+## Compute Budget Accounting ($`B_{\text{test}}`$ & $`B_{\text{back}}`$)
 
 Implemented identically across [`train/sft.py`](https://github.com/ETHz-DL-team29/mtrl/blob/main/src/mtrl/train/sft.py), [`train/rl.py`](https://github.com/ETHz-DL-team29/mtrl/blob/main/src/mtrl/train/rl.py), and [`common/flops_accounting.py`](https://github.com/ETHz-DL-team29/mtrl/blob/main/src/mtrl/common/flops_accounting.py):
 
@@ -55,5 +55,5 @@ flowchart LR
     end
 ```
 
-- **Why `6N` holds for LoRA + gradient checkpointing**: frozen base weights have no weight gradients ($dW$), so executed cost per token is $2N$ (forward) + $2N$ (checkpoint recompute) + $2N$ (activation backward) $\approx 6N$. Wall-clock GPU hours are logged alongside FLOPs for cross-checking.
+- **Why `6N` holds for LoRA + gradient checkpointing**: frozen base weights have no weight gradients ($`dW`$), so executed cost per token is $`2N`$ (forward) + $`2N`$ (checkpoint recompute) + $`2N`$ (activation backward) $`\approx 6N`$. Wall-clock GPU hours are logged alongside FLOPs for cross-checking.
 - **No padding bias**: SFT counts `int(att.sum())` (prompt + target without right-padding), matching RL's `n_exec = int(att.sum())`.

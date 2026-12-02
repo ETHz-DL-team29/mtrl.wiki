@@ -29,7 +29,7 @@ parse_fail → empty → copy_source (>0.8) → wrong_script (<0.5) → wrong_la
 ```
 
 - Only `ok` outputs call MetricX; failing outputs receive `reward = 0.0`.
-- Default training reward: `reward.mode: qe`. `reward.mode: ref` is isolated for `results/ym` reproduction / ablations only (Proposal Sec. 4 never trains on $V_{\text{ref}}$).
+- Default training reward: `reward.mode: qe`. `reward.mode: ref` is isolated for `results/ym` reproduction / ablations only (Proposal Sec. 4 never trains on $`V_{\text{ref}}`$).
 
 ## Two-Stage Evaluation Flow
 

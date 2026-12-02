@@ -17,12 +17,12 @@
 
 | Proposal Item | Status | Notes |
 |---|---|---|
-| **Sec 2 · Compute Budget** ($B_{\text{test}}$, $B_{\text{back}}$, $\Delta P$, $\eta$) | Ready | Unified 6N SFT/RL + MetricX + retries/skipped/extra-forward FLOPs |
+| **Sec 2 · Compute Budget** ($`B_{\text{test}}`$, $`B_{\text{back}}`$, $`\Delta P`$, $`\eta`$) | Ready | Unified 6N SFT/RL + MetricX + retries/skipped/extra-forward FLOPs |
 | **Sec 4 · Data, Gate, Fixed QE Reward** | Ready | 5 directions, 20k/dir cleaned + 8-gram decontaminated, QE default |
-| **Sec 4 · Full Evaluation Metrics** | Ready | `eval_adapter.py` → `scripts/score.py` (COMET-22, COMETKiwi22, chrF++, MetricX) |
+| **Sec 4 · Full Evaluation Metrics** | Ready | [`scripts/eval_adapter.py`](https://github.com/ETHz-DL-team29/mtrl/blob/main/scripts/eval_adapter.py) → [`scripts/score.py`](https://github.com/ETHz-DL-team29/mtrl/blob/main/scripts/score.py) (COMET-22, COMETKiwi22, chrF++, MetricX) |
 | **Exp I · SFT vs GRPO vs DAPO Frontier** | Ready | `sft`, `loss_agg: token \| sequence`, `k3` KL, dynamic sampling |
-| **Exp II · Selective Token Updates** | Partial | Loss masks (`translation`, `translation_q`) ready; real $B_{\text{back}}$ cut in **PR 4** |
-| **Exp III · Reasoning-Prefix Reuse** | Planned (**PR 4**) | [`train/prefixes.py`](https://github.com/ETHz-DL-team29/mtrl/blob/main/src/mtrl/train/prefixes.py): Qwen3.5 hybrid `linear_attn` + KV cache boundary & $K < G$ reuse |
-| **Exp IV · WMT26 Doc Eval & Reward Audit** | Planned | Document-level length handling, cESA correlation audit, failure–gain matrix |
-| **SFT → GRPO + KL Reference** | Planned | Frozen SFT PEFT adapter (`"ref"`) when combining `init.from != base` with `kl_coef > 0` |
-| **Thinking-Mode Token Budget** | Empirical note | Qwen3.5-2B emits 400–2000+ reasoning tokens per sentence; set `max_new_tokens` or reasoning cap before running Exp II/III |
+| **Exp II · Selective Token Updates** | Partial | Loss masks (`translation`, `translation_q`) ready; real $`B_{\text{back}}`$ cut in **PR 4** ([#6](https://github.com/ETHz-DL-team29/mtrl/issues/6)) |
+| **Exp III · Reasoning-Prefix Reuse** | Planned (**PR 4**) | [`train/prefixes.py`](https://github.com/ETHz-DL-team29/mtrl/blob/main/src/mtrl/train/prefixes.py): Qwen3.5 hybrid `linear_attn` + KV cache boundary & $`K < G`$ reuse ([#7](https://github.com/ETHz-DL-team29/mtrl/issues/7)) |
+| **Exp IV · WMT26 Doc Eval & Reward Audit** | Planned | Document-level length handling, cESA correlation audit, failure–gain matrix ([#9](https://github.com/ETHz-DL-team29/mtrl/issues/9)) |
+| **SFT → GRPO + KL Reference** | Planned | Frozen SFT PEFT adapter (`"ref"`) when combining `init.from != base` with `kl_coef > 0` ([#8](https://github.com/ETHz-DL-team29/mtrl/issues/8)) |
+| **Thinking-Mode Token Budget** | Empirical note | Qwen3.5-2B emits 400–2000+ reasoning tokens per sentence; add `max_reasoning_tokens` cap ([#5](https://github.com/ETHz-DL-team29/mtrl/issues/5)) |

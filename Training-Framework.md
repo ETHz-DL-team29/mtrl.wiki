@@ -44,7 +44,7 @@ All controlled via [`configs/train/`](https://github.com/ETHz-DL-team29/mtrl/tre
 | **Baseline / `results/ym`** | `highent`, `lowent` | Top / bottom `q` fraction by policy entropy |
 | **Baseline / `results/ym`** | `vocab`, `content` | Vocab file subset / decoded alphabetic word pieces (`>= 2` letters) |
 
-*Note*: `translation` and `translation_q` are currently **loss masks** only. Real $B_{\text{back}}$ savings via `no_grad` prefix encoding + `prefixes.py` reuse are planned for **PR 4**.
+*Note*: `translation` and `translation_q` are currently **loss masks** only. Real $`B_{\text{back}}`$ savings via `no_grad` prefix encoding + [`train/prefixes.py`](https://github.com/ETHz-DL-team29/mtrl/blob/main/src/mtrl/train/prefixes.py) reuse are planned for **PR 4**.
 
 ## Model, Precision & Checkpoints
 
