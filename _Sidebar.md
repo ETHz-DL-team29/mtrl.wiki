@@ -1,6 +1,7 @@
 ### mtrl Wiki
 
 - [Home](Home)
+- [How to Run an Experiment](How-to-Run-an-Experiment)
 - [Runtime & Environments](Runtime-and-Environments)
 - [Training Framework](Training-Framework)
 - [Data & Evaluation](Data-and-Evaluation)
